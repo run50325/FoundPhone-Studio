@@ -1,3 +1,4 @@
+import { CompanionMedia } from "./runtime/CompanionMedia";
 import { Companion } from "./runtime/Companion";
 import { StatusGlyph } from "./ios/StatusGlyph";
 import { SocialDetail, socialDetailApps } from "./skins/SocialDetails";
@@ -442,7 +443,7 @@ function PhoneRuntime({
                 creator={creator}
                 origin={launchOrigin}
               >
-                {!creator && app === "kakao" && new URLSearchParams(location.search).get("companion") === "1" ? <Companion close={() => setApp("")} /> : <AppContent
+                {!creator && app === "kakao" && new URLSearchParams(location.search).get("companion") === "1" ? <Companion close={() => setApp("")} /> : !creator && ["instagram","spotify"].includes(app) && new URLSearchParams(location.search).get("companion") === "1" ? <CompanionMedia app={app} close={() => setApp("")} /> : <AppContent
                   app={plugin}
                   name={
                     work.apps.find((a) => a.id === app)?.name ?? plugin.name
