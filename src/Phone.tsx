@@ -1,3 +1,4 @@
+import { Companion } from "./runtime/Companion";
 import { StatusGlyph } from "./ios/StatusGlyph";
 import { SocialDetail, socialDetailApps } from "./skins/SocialDetails";
 import { NativeCalculator } from "./ios/Calculator";
@@ -441,7 +442,7 @@ function PhoneRuntime({
                 creator={creator}
                 origin={launchOrigin}
               >
-                <AppContent
+                {!creator && app === "kakao" && new URLSearchParams(location.search).get("companion") === "1" ? <Companion close={() => setApp("")} /> : <AppContent
                   app={plugin}
                   name={
                     work.apps.find((a) => a.id === app)?.name ?? plugin.name
@@ -475,7 +476,7 @@ function PhoneRuntime({
                     );
                   }}
                   work={work}
-                />
+                />}
               </AppWindow>
             ) : (
               <HomeLauncher
